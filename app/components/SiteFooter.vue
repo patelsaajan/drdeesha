@@ -133,12 +133,14 @@
             rel="noopener noreferrer"
             class="group flex items-center gap-2 font-display text-2xs uppercase tracking-label text-white/40 transition-colors hover:text-white/75"
           >
+            <!-- Hotlinked from smfstudio.io on purpose: the studio mark stays
+                 in step with the studio's own branding without re-shipping the
+                 asset here. External srcs pass through NuxtImg untouched. -->
             <NuxtImg
-              src="/images/brand/smf-studio.webp"
+              src="https://smfstudio.io/og/logo.png"
               alt=""
               width="32"
               height="32"
-              sizes="32px"
               class="size-8 shrink-0 rounded-sm"
               loading="lazy"
             />
