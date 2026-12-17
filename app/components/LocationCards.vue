@@ -35,7 +35,7 @@
 
         <div v-else class="relative h-full">
           <NuxtImg
-            src="/images/footer/smart-smiles.avif"
+            src="/images/footer/smart-smiles.webp"
             :alt="`The front of ${practice.name}, ${practice.location}`"
             sizes="40vw"
             loading="lazy"
