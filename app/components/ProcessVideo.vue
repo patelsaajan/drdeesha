@@ -46,7 +46,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const VIDEO_SRC = '/images/cases/case-video.mp4'
+const VIDEO_SRC = '/images/cases/smart-smiles-ystrad-mynach-case-video.mp4'
 
 const reduce = ref(false)
 // Mounted only once the section is nearly in view (see the IntersectionObserver

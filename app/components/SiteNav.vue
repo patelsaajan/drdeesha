@@ -17,7 +17,7 @@
          of preloading the full 1255px original, which was ~3x the bytes the
          144px slot can ever show. -->
     <NuxtImg
-      src="/images/logo/dr-deesha-logo.webp"
+      src="/images/logo/dr-deesha-smart-smiles-ystrad-mynach-logo.webp"
       alt="Dr Deesha Dental"
       width="288"
       height="108"

@@ -203,12 +203,12 @@ import { practice } from '../data/contact'
 // where the last slot sits beside the first. Alts live here too, described
 // once per photograph on the first copy; later copies repeat as decoration.
 const PATTERN = [
-  { k: 1.08, src: '/images/hero/treatment-in-progress', alt: 'Dr Deesha in loupes and mask, working on a reclined patient' }, // outermost — normal
-  { k: 0.95, src: '/images/hero/deesha-with-patient', alt: 'Dr Deesha with a smiling patient in the treatment chair at Smart Smiles' }, // next to centre — shortest
-  { k: 1.34, src: '/images/hero/treatment-room', alt: 'The treatment room mid-appointment, Dr Deesha and a nurse at work' }, // central — tall
-  { k: 1.34, src: '/images/hero/whitening-collection', alt: 'A patient at the surgery door collecting a whitening kit' }, // central — tall
-  { k: 0.95, src: '/images/hero/patient-thumbs-up', alt: 'A patient giving a thumbs up from the chair, Dr Deesha beside him' }, // next to centre — shortest
-  { k: 1.08, src: '/images/hero/smiling-patient', alt: 'Dr Deesha and a patient grinning side by side in the surgery' }, // outermost — normal
+  { k: 1.08, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-in-progress', alt: 'Dr Deesha in loupes and mask, working on a reclined patient' }, // outermost — normal
+  { k: 0.95, src: '/images/hero/smart-smiles-ystrad-mynach-deesha-with-patient', alt: 'Dr Deesha with a smiling patient in the treatment chair at Smart Smiles' }, // next to centre — shortest
+  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-room', alt: 'The treatment room mid-appointment, Dr Deesha and a nurse at work' }, // central — tall
+  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-whitening-collection', alt: 'A patient at the surgery door collecting a whitening kit' }, // central — tall
+  { k: 0.95, src: '/images/hero/smart-smiles-ystrad-mynach-patient-thumbs-up', alt: 'A patient giving a thumbs up from the chair, Dr Deesha beside him' }, // next to centre — shortest
+  { k: 1.08, src: '/images/hero/smart-smiles-ystrad-mynach-smiling-patient', alt: 'Dr Deesha and a patient grinning side by side in the surgery' }, // outermost — normal
 ]
 const SLOTS_PER_COPY = PATTERN.length
 

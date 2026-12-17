@@ -45,7 +45,7 @@
            (>=16:9, ultrawide) reintroduce a little, where the low value is
            right for the same reason. One value therefore serves both. -->
       <NuxtImg
-        src="/images/about/portrait.webp"
+        src="/images/about/dr-deesha-portrait.webp"
         alt="Dr Deesha, smiling in a black roll-neck against a dark studio backdrop"
         sizes="100vw lg:40vw"
         loading="lazy"

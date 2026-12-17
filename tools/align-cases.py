@@ -220,7 +220,7 @@ def main(argv):
             sheet.save(path)
         else:
             for im, phase in ((b, 'before'), (a, 'after')):
-                im.save(os.path.join(OUT, f'case-{n}-{phase}.webp'),
+                im.save(os.path.join(OUT, f'smart-smiles-ystrad-mynach-case-{n}-{phase}.webp'),
                         'WEBP', quality=QUALITY, method=6)
         print(f'case {n}: scale={tf["scale"]:.4f} '
               f't=({tf["tx"]:.0f},{tf["ty"]:.0f}) '
