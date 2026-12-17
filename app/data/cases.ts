@@ -17,7 +17,7 @@ export interface CaseStudy {
 }
 
 // Every case owns a numbered before/after pair under the same convention:
-//   /images/cases/case-<n>-before.webp   /images/cases/case-<n>-after.webp
+//   /images/cases/smart-smiles-ystrad-mynach-case-<n>-before.webp   /images/cases/smart-smiles-ystrad-mynach-case-<n>-after.webp
 // Both halves of a pair are cut to the same 3:2 window on the same anatomy,
 // registered against each other rather than centred independently, so dragging
 // the slider moves the split line without the face jumping under it. That
@@ -30,7 +30,7 @@ export interface CaseStudy {
 // deliberately not the same pixel size — each is cut at whatever its own
 // source actually holds — because the slider paints both object-cover into one
 // 3:2 box and only the ratio has to match.
-const shot = (n: number, phase: 'before' | 'after') => `/images/cases/case-${n}-${phase}.webp`
+const shot = (n: number, phase: 'before' | 'after') => `/images/cases/smart-smiles-ystrad-mynach-case-${n}-${phase}.webp`
 
 // The photography is real throughout. The copy is only real where it says so:
 // the block marked PLACEHOLDER below still carries invented treatment names,
