@@ -6,13 +6,20 @@
       <ServicesSection />
       <!-- Patient journey: what she offers, then proof (her work, then what
            patients say), then who she is (Meet, Experience, About), with
-           About closing on How to book straight into the contact footer. -->
+           then treatments and FAQ, and the booking panel straight into the
+           contact footer. -->
       <!-- <ProcessVideo /> -->
       <CaseStudies />
       <TestimonialsSection />
       <MeetSection />
       <CareerTimeline />
       <AboutSection />
+      <TreatmentsFaq />
+      <!-- The detailed booking panel closes the page body, right after the
+           FAQ has answered the practical questions. -->
+      <div class="relative z-20 mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-28">
+        <BookingCta detailed />
+      </div>
     </main>
     <SiteFooter />
   </div>

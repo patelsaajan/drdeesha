@@ -2,8 +2,8 @@
   <!-- The page's booking prompt, shared by the Services section and the end of
        About so the two can't drift apart. A full-width panel: title and a line
        of reassurance with the button, stacking below lg. The `detailed`
-       variant (end of About, right above the contact footer) adds how booking
-       works, the practice address and opening hours as columns beside it. The
+       variant (end of About, right above the contact footer) splits 60/40: how
+       booking works on the left, address and opening hours stacked on the right. The
        button keeps the site's CTA convention: solid primary resolving to
        accent on hover. -->
   <aside
@@ -12,7 +12,7 @@
   >
     <div
       class="flex flex-col gap-6"
-      :class="detailed ? 'lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_minmax(0,2fr)] lg:gap-12' : 'lg:flex-row lg:items-center lg:justify-between lg:gap-12'"
+      :class="detailed ? 'lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12' : 'lg:flex-row lg:items-center lg:justify-between lg:gap-12'"
     >
       <div class="max-w-2xl">
         <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
@@ -49,8 +49,10 @@
         </a>
       </div>
 
-      <template v-if="detailed">
-        <div class="border-t border-foreground/10 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+      <!-- Right 40%: Where over When as stacked rows, one ruled column beside
+           the 60% content column. -->
+      <div v-if="detailed" class="flex flex-col border-t border-foreground/10 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+        <div>
           <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
             Where
           </p>
@@ -61,18 +63,18 @@
             {{ practice.address.postcode }}
           </address>
         </div>
-        <div class="border-t border-foreground/10 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+        <div class="mt-6 border-t border-foreground/10 pt-6">
           <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
             When
           </p>
-          <dl class="m-0 mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-sans text-base font-normal leading-relaxed text-foreground/80">
+          <dl class="m-0 mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 font-sans text-base font-normal leading-relaxed text-foreground/80">
             <template v-for="g in hourGroups" :key="g.label">
               <dt>{{ g.label }}</dt>
               <dd class="m-0">{{ g.open && g.close ? `${formatTime(g.open)} – ${formatTime(g.close)}` : 'Closed' }}</dd>
             </template>
           </dl>
         </div>
-      </template>
+      </div>
 
       <a v-else :href="practice.bookingHref" :class="BUTTON" class="shrink-0">
         Book an appointment

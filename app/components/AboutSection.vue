@@ -8,8 +8,7 @@
          desktop the left column (heading and topic rail) pins for the ride
          while the right column scrolls past it; below lg the rail drops out
          and the topics simply stack, each carrying its own number and label.
-         A detailed booking panel (address, hours, button) closes the section
-         at full width, straight above the contact footer. -->
+         The Treatments + FAQ section and the booking panel follow it. -->
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 
       <!-- Left: pinned on desktop -->
@@ -81,10 +80,6 @@
 
         </article>
       </div>
-    </div>
-
-    <div class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:pb-28">
-      <BookingCta detailed class="reveal" />
     </div>
   </section>
 </template>

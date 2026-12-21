@@ -44,5 +44,6 @@ export const sectionAnchors: SectionAnchor[] = [
   { id: 'meet', navId: 'meet' },
   { id: 'experience', navId: 'experience' },
   { id: 'about', navId: 'meet' },
+  { id: 'faq', navId: 'meet' },
   { id: 'contact', navId: 'contact' },
 ]
