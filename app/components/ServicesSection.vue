@@ -1,18 +1,12 @@
 <template>
   <!-- Two cards straight under the hero: what Dr Deesha offers, and who she
-       sees. Follows the hero in normal flow, then pins so Selected work
-       (z-20) slides up over it as a curtain.
-
-       Sticky by its *bottom* edge rather than its top: the section can be
-       taller than the screen (always on a phone, where the cards stack), and a
-       top-0 pin would freeze it before its lower half had been seen. `top` is
-       set to min(0, viewport - height), so it scrolls until its last line is
-       on screen and only then pins. -->
+       sees. Plain document flow on both sides: the hero scrolls into it and
+       Selected work scrolls in after it, with no pin or curtain. -->
   <section
     id="services"
     ref="root"
-    class="sticky z-[5] text-foreground"
-    :style="{ top: `${stickyTop}px`, backgroundColor: usePrimaryTint(6) }"
+    class="relative text-foreground"
+    :style="{ backgroundColor: usePrimaryTint(6) }"
   >
     <div class="mx-auto max-w-6xl px-4 pt-24 pb-28 sm:px-6 lg:pt-28 lg:pb-24">
       <header class="mx-auto max-w-2xl text-center">
@@ -128,26 +122,6 @@ const cards: ServiceCard[] = [
 ]
 
 const root = ref<HTMLElement | null>(null)
-const stickyTop = ref(0)
-
-function measure() {
-  const el = root.value
-  if (!el) return
-  stickyTop.value = Math.min(0, window.innerHeight - el.offsetHeight)
-}
-
-let ro: ResizeObserver | undefined
-onMounted(() => {
-  measure()
-  ro = new ResizeObserver(measure)
-  if (root.value) ro.observe(root.value)
-  window.addEventListener('resize', measure)
-})
-onUnmounted(() => {
-  ro?.disconnect()
-  window.removeEventListener('resize', measure)
-})
-
 useSectionReveal(root)
 </script>
 
