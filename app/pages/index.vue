@@ -3,6 +3,7 @@
     <SiteNav />
     <main>
       <HomeHero />
+      <ServicesSection />
       <MeetSection />
       <AboutSection />
       <!-- <ProcessVideo /> -->

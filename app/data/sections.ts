@@ -27,7 +27,7 @@ export interface SectionAnchor {
 // and the Process film — and while one of those filled the screen nothing the
 // spy watched crossed its pivot line, so the label fell back to whichever
 // section happened to still be on screen. Tagging them closes those blind
-// spots: Meet is the opening beat of her story so it reports as About, and the
+// spots: Services is the hero's second beat so it reports as Home, Meet is the opening beat of her story so it reports as About, and the
 // Process film is the lead-in to the clinical work so it reports as Cases.
 //
 // Order is load-bearing — the pick is "last block in page order crossing the
@@ -35,6 +35,7 @@ export interface SectionAnchor {
 // comparison.
 export const sectionAnchors: SectionAnchor[] = [
   { id: 'home', navId: 'home' },
+  { id: 'services', navId: 'home' },
   { id: 'meet', navId: 'about' },
   { id: 'about', navId: 'about' },
   { id: 'process', navId: 'cases' },
