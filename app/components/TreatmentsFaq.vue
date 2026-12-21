@@ -1,12 +1,13 @@
 <template>
-  <!-- Treatments (left) and FAQ (right), 50/50 on desktop, stacked below lg.
-       Sits after About and leads into the booking panel, so the practical
+  <!-- Treatments, then FAQ, stacked: treatments as a full-width grid (three
+       columns on desktop), the FAQ beneath as a single centred column. Sits
+       after About and leads into the booking panel, so the practical
        questions are answered right before the ask. Both halves are plain
        text in the DOM (the FAQ uses native <details>), which is what search
        engines read; the FAQ is also described as FAQPage structured data. -->
   <section id="faq" ref="root" class="relative z-20 bg-background text-foreground">
     <div class="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-12 lg:pb-20">
-      <div class="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col gap-20 lg:gap-28">
 
         <div>
           <header class="reveal">
@@ -17,11 +18,11 @@
               Treatments at Smart Smiles, Ystrad Mynach.
             </h2>
           </header>
-          <ul class="reveal m-0 mt-10 list-none p-0">
+          <ul class="reveal m-0 mt-10 grid list-none grid-cols-1 gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
             <li
               v-for="t in treatments"
               :key="t.title"
-              class="flex gap-4 border-t border-foreground/10 py-4"
+              class="flex gap-4 border-t border-foreground/10 py-5"
             >
               <span class="mt-2.5 block h-0.5 w-4 shrink-0 bg-accent" aria-hidden="true" />
               <span>
@@ -32,8 +33,8 @@
           </ul>
         </div>
 
-        <div>
-          <header class="reveal">
+        <div class="mx-auto w-full max-w-3xl">
+          <header class="reveal text-center">
             <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
               FAQ
             </p>
