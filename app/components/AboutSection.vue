@@ -16,7 +16,7 @@
       <div class="pt-24 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-center lg:py-0">
         <header class="reveal">
           <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-            About
+            About your dentist
           </p>
           <h2 class="m-0 mt-5 max-w-xl font-serif text-[clamp(2rem,3vw,2.75rem)] font-normal leading-heading tracking-heading">
             The details, if you want them.

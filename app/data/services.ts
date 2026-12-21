@@ -15,8 +15,8 @@ export interface CareItem {
 // amber underline the About section uses.
 export const offer: AboutParagraph[] = [
   [
-    'Most visits start with the everyday: ',
-    { text: 'thorough check-ups and hygiene', emphasis: true },
+    'Most visits start with everyday dentistry: ',
+    { text: 'thorough dental check-ups and hygiene', emphasis: true },
     ', and ',
     { text: 'tooth-coloured fillings', emphasis: true },
     ' that repair the damage without anyone being able to tell. Small problems caught early stay small, and you\'ll always know what I\'ve found and why it matters.',
@@ -40,11 +40,11 @@ export const offer: AboutParagraph[] = [
 export const audiences: CareItem[] = [
   {
     title: 'NHS patients',
-    detail: 'Everyday dental care with the same time and attention as any other visit.',
+    detail: 'NHS dental care with the same time and attention as any other visit.',
   },
   {
     title: 'Private patients',
-    detail: 'Longer appointments and the full range of cosmetic options.',
+    detail: 'Private dentistry with longer appointments and the full range of cosmetic options.',
   },
   {
     title: 'Children and families',

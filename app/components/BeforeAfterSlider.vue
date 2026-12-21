@@ -13,7 +13,7 @@
       <!-- After sits underneath, always fully painted -->
       <NuxtImg
         :src="after"
-        :alt="`${label}, after`"
+        :alt="`${label}, after treatment`"
         sizes="40vw"
         loading="lazy"
         draggable="false"
@@ -23,7 +23,7 @@
       <!-- Before layered on top, revealed from the left up to `position`% -->
       <NuxtImg
         :src="before"
-        :alt="`${label}, before`"
+        :alt="`${label}, before treatment`"
         sizes="40vw"
         loading="lazy"
         draggable="false"

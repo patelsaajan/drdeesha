@@ -16,10 +16,10 @@
     >
       <div class="max-w-2xl">
         <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
-          {{ detailed ? 'How to book' : `${practice.name} · ${practice.location}` }}
+          {{ detailed ? 'Book a dental appointment' : `${practice.name} · ${practice.location}` }}
         </p>
         <h3 class="m-0 mt-4 font-serif text-[clamp(1.5rem,2.4vw,2.125rem)] font-normal leading-snug tracking-heading text-foreground">
-          {{ detailed ? 'Booking is the easy part.' : 'Ready when you are.' }}
+          {{ detailed ? `Booking a dentist in ${practice.location} is the easy part.` : 'Ready when you are.' }}
         </h3>
         <template v-if="detailed">
           <p class="m-0 mt-3 font-sans text-base font-normal leading-relaxed text-foreground/80">

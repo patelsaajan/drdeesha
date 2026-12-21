@@ -6,10 +6,10 @@
          affordance, with a plain running count underneath. -->
     <div class="px-4 pt-24 pb-20 sm:px-6 lg:hidden">
       <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-        Kind words
+        Patient reviews
       </p>
       <h2 class="reveal mt-4 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
-        What patients say about me.
+        What patients say about their dentist.
       </h2>
 
       <!-- Full-bleed viewport (negative margins undo the section padding) so
@@ -64,10 +64,10 @@
       <div class="flex h-[20dvh] w-full items-center px-4 sm:px-6">
         <div class="mx-auto w-full max-w-6xl">
           <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-            Kind words
+            Patient reviews
           </p>
           <h2 class="reveal mt-4 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
-            What patients say about me.
+            What patients say about their dentist.
           </h2>
         </div>
       </div>

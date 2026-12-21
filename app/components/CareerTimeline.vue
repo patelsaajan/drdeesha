@@ -3,7 +3,7 @@
 
     <div ref="header" class="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 lg:pt-28">
       <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-        Experience
+        Dental career
       </p>
       <h2 class="reveal mt-5 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
         The path here.

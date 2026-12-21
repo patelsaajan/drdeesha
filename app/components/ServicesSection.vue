@@ -14,7 +14,7 @@
           How I can help
         </p>
         <h2 class="reveal m-0 mt-5 text-balance font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
-          Care for every smile, at every stage.
+          NHS and private dentistry in Ystrad Mynach.
         </h2>
       </header>
 
@@ -108,14 +108,14 @@ const cards: ServiceCard[] = [
     id: 'offer',
     eyebrow: 'What I offer',
     heading: 'General and cosmetic dentistry, under one roof.',
-    intro: 'From routine care that keeps your mouth healthy to the treatments that change how you feel about your smile.',
+    intro: 'From routine dental care that keeps your mouth healthy to the treatments that change how you feel about your smile.',
     body: offer,
   },
   {
     id: 'audience',
     eyebrow: 'Who it\'s for',
-    heading: 'Everyone is welcome in the chair.',
-    intro: 'Whatever your age, your history with dentists or what you are hoping for, there is a place for you here.',
+    heading: 'NHS and private patients, of every age.',
+    intro: 'Whatever your age, your history with dentists or what you are hoping for, there is a place for you at Smart Smiles.',
     items: audiences,
     dark: true,
   },

@@ -19,11 +19,14 @@
     class="hero-root relative z-0 flex min-h-dvh flex-col items-center gap-4 overflow-hidden bg-background pt-[clamp(4rem,9dvh,6rem)] pb-28 lg:gap-5 lg:pb-8"
   >
     <div class="flex w-full shrink-0 flex-col items-center gap-3 px-6 text-center">
-      <!-- Accent pill. Text is primary, not white: accent sits at ~2:1 against
-           white and fails AA, where primary on accent is ~7.6:1. -->
-      <p class="hero-rise m-0 shrink-0 rounded-lg bg-accent/70 px-4 py-1.5 font-display text-2xs font-semibold uppercase tracking-label text-primary">
-        New patients welcome
-      </p>
+      <!-- The page's h1, carrying the search terms the page is built to rank
+           for ("dentist", "Ystrad Mynach"), set as the accent pill. The slogan
+           below keeps its size and swash but is a <p>: it's the brand line, not
+           the page's subject. Text is primary, not white: accent sits at ~2:1
+           against white and fails AA, where primary on accent is ~7.6:1. -->
+      <h1 class="hero-rise m-0 shrink-0 rounded-lg bg-accent/70 px-4 py-1.5 font-display text-2xs font-semibold uppercase tracking-label text-primary">
+        Dentist in {{ practice.location }}
+      </h1>
 
       <!-- Set in Bodoni Moda at tracking-heading the whole line measures
            17.78em, so one line would need 1138px at the clamp's 4rem ceiling.
@@ -65,8 +68,8 @@
            because the 5vw term leaves the widest measure the clamp ever
            offers, ~18.7em. Nothing narrow enough to wrap it there could still
            hold 9.99em at the 4rem ceiling, so that band is left alone. -->
-      <h1
-        class="hero-title hero-rise max-w-2xl shrink-0 text-balance font-serif text-[clamp(2rem,min(5vw,7dvh),4rem)] font-normal leading-heading tracking-heading text-foreground"
+      <p
+        class="hero-title hero-rise m-0 max-w-2xl shrink-0 text-balance font-serif text-[clamp(2rem,min(5vw,7dvh),4rem)] font-normal leading-heading tracking-heading text-foreground"
       >
         <!-- No whitespace between "smile" and the <svg>: an inline-block
              absorbs a text node between its children into its own width, and
@@ -100,11 +103,12 @@
           pathLength="1"
           d="M2 4.6C38.5 19 80.5 19 118 2.8"
         /></svg></span></span>
-      </h1>
+      </p>
 
       <p class="hero-rise m-0 max-w-xl shrink-0 font-sans text-base font-normal leading-relaxed text-foreground/80 lg:text-lg">
-        General and cosmetic dentistry by Dr Deesha at {{ practice.name }} in
-        {{ practice.location }}, delivered calmly, carefully, and at your pace.
+        NHS and private dental care by Dr Deesha at {{ practice.name }} in
+        {{ practice.location }}: general and cosmetic dentistry, delivered
+        calmly, carefully, and at your pace.
       </p>
     </div>
 
@@ -202,10 +206,10 @@ import { practice } from '../data/contact'
 // where the last slot sits beside the first. Alts live here too, described
 // once per photograph on the first copy; later copies repeat as decoration.
 const PATTERN = [
-  { k: 1.08, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-in-progress', alt: 'Dr Deesha in loupes and mask, working on a reclined patient' }, // outermost — normal
+  { k: 1.08, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-in-progress', alt: 'Dr Deesha in loupes and mask, treating a patient at Smart Smiles dental practice in Ystrad Mynach' }, // outermost — normal
   { k: 0.95, src: '/images/hero/smart-smiles-ystrad-mynach-deesha-with-patient', alt: 'Dr Deesha with a smiling patient in the treatment chair at Smart Smiles' }, // next to centre — shortest
-  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-room', alt: 'The treatment room mid-appointment, Dr Deesha and a nurse at work' }, // central — tall
-  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-whitening-collection', alt: 'A patient at the surgery door collecting a whitening kit' }, // central — tall
+  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-treatment-room', alt: 'The dental treatment room mid-appointment, Dr Deesha and a dental nurse at work' }, // central — tall
+  { k: 1.34, src: '/images/hero/smart-smiles-ystrad-mynach-whitening-collection', alt: 'A patient at Dr Deesha\'s surgery door collecting a teeth whitening kit' }, // central — tall
   { k: 0.95, src: '/images/hero/smart-smiles-ystrad-mynach-patient-thumbs-up', alt: 'A patient giving a thumbs up from the chair, Dr Deesha beside him' }, // next to centre — shortest
   { k: 1.08, src: '/images/hero/smart-smiles-ystrad-mynach-smiling-patient', alt: 'Dr Deesha and a patient grinning side by side in the surgery' }, // outermost — normal
 ]

@@ -23,7 +23,7 @@
               Let's find you a time.
             </p>
             <p class="reveal mt-5 max-w-md font-sans text-base font-normal leading-relaxed text-white/85">
-              Whether it's a routine check-up or the smile you've been picturing, I'll make time to see you. New and returning patients always welcome.
+              Whether it's a routine dental check-up or the smile you've been picturing, I'll make time to see you at Smart Smiles in Ystrad Mynach. NHS, private, new and returning patients always welcome.
             </p>
             <UButton
               :href="practice.bookingHref"

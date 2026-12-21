@@ -4,13 +4,13 @@
 
       <header class="max-w-2xl">
         <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-          Selected work
+          Cosmetic dentistry
         </p>
         <h2 class="reveal mt-5 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
           Smiles, up close.
         </h2>
         <p class="reveal mt-4 font-sans text-base font-normal leading-relaxed text-foreground/80">
-          A few of my recent cases. Open one to see the before, the after, and how I did it.
+          A few of my recent cases at Smart Smiles in Ystrad Mynach. Open one to see the before, the after, and how I did it.
         </p>
       </header>
 
@@ -33,7 +33,7 @@
         >
           <NuxtImg
             :src="study.image"
-            :alt="`${study.title} — ${study.treatment}`"
+            :alt="`${study.title}: ${study.treatment} by Dr Deesha`"
             :sizes="cardSizes(i)"
             loading="lazy"
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

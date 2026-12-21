@@ -46,7 +46,7 @@
            right for the same reason. One value therefore serves both. -->
       <NuxtImg
         src="/images/about/dr-deesha-portrait.webp"
-        alt="Dr Deesha, smiling in a black roll-neck against a dark studio backdrop"
+        alt="Dr Deesha, dentist at Smart Smiles in Ystrad Mynach, smiling in a black roll-neck"
         sizes="100vw lg:40vw"
         loading="lazy"
         class="absolute inset-0 h-full w-full object-cover object-[50%_5%]"
@@ -55,7 +55,7 @@
 
     <div class="flex flex-col items-start justify-center gap-6 px-6 pt-14 pb-28 sm:px-10 lg:col-span-3 lg:px-20 lg:py-24">
       <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-white/85">
-        Meet your dentist
+        Your dentist in {{ practice.location }}
       </p>
 
       <h2
