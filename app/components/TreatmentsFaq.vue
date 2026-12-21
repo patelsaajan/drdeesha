@@ -1,6 +1,6 @@
 <template>
-  <!-- Treatments, then FAQ + booking. Treatments run as a full-width grid
-       (three columns on desktop). Below them the FAQ takes 60% and the
+  <!-- Treatments, then FAQ + booking. Treatments run as three grouped
+       columns (stacked below md). Below them the FAQ takes 60% and the
        booking card 40%, the card pinned beside the questions while they are
        read; below lg the two stack, FAQ first. Sits after About and closes
        the page body, so the practical questions are answered right beside
@@ -20,19 +20,23 @@
               Treatments at Smart Smiles, Ystrad Mynach.
             </h2>
           </header>
-          <ul class="reveal m-0 mt-10 grid list-none grid-cols-1 gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
-            <li
-              v-for="t in treatments"
-              :key="t.title"
-              class="flex gap-4 border-t border-foreground/10 py-5"
-            >
-              <span class="mt-2.5 block h-0.5 w-4 shrink-0 bg-accent" aria-hidden="true" />
-              <span>
-                <span class="block font-serif text-lg font-normal leading-snug tracking-heading">{{ t.title }}</span>
-                <span class="mt-1 block font-sans text-sm font-normal leading-relaxed text-foreground/80">{{ t.detail }}</span>
-              </span>
-            </li>
-          </ul>
+          <!-- One column per group, each under a ruled label, so the eye
+               lands on a group first and a treatment second. Titles are bold
+               sans rather than the display serif: at list size the sans is
+               the easier one to scan down. -->
+          <div class="reveal mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
+            <div v-for="g in treatmentGroups" :key="g.name">
+              <h3 class="m-0 border-b-2 border-primary pb-3 font-display text-sm font-semibold uppercase tracking-label text-primary">
+                {{ g.name }}
+              </h3>
+              <ul class="m-0 list-none p-0">
+                <li v-for="t in g.items" :key="t.title" class="border-b border-foreground/10 py-4">
+                  <p class="m-0 font-sans text-lg font-semibold text-foreground">{{ t.title }}</p>
+                  <p class="m-0 mt-1 font-sans text-[0.9375rem] font-normal leading-relaxed text-foreground/80">{{ t.detail }}</p>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
@@ -79,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-import { faqs, treatments } from '../data/faq'
+import { faqs, treatmentGroups } from '../data/faq'
 
 const root = ref<HTMLElement | null>(null)
 useSectionReveal(root)

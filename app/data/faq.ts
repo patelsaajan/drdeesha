@@ -1,21 +1,44 @@
 import type { CareItem } from './services'
 
-// The Treatments + FAQ section, just above the booking panel. Treatments are
+// The Treatments + FAQ section, which closes the page body. Treatments are
 // the ones the site already shows elsewhere (Services copy, case studies), so
-// nothing here promises a treatment Dr Deesha doesn't offer. FAQ answers stick
-// to what the site states and to how NHS dentistry works in Wales; anything
-// practice-specific (current NHS availability, private prices) points to
-// reception rather than quoting a figure. Review with Dr Deesha.
-export const treatments: CareItem[] = [
-  { title: 'Dental check-ups', detail: 'A thorough examination of your teeth, gums and mouth, with clear advice.' },
-  { title: 'Hygiene and cleans', detail: 'Professional cleaning to keep gums healthy and stains at bay.' },
-  { title: 'Tooth-coloured fillings', detail: 'Natural-looking repairs for decay and damage.' },
-  { title: 'Crowns and bridges', detail: 'Rebuilding broken teeth and replacing missing ones, including resin-retained bridges.' },
-  { title: 'Teeth whitening', detail: 'Dentist-led whitening for a brighter, natural result.' },
-  { title: 'Composite bonding', detail: 'Reshaping chips, gaps and worn edges, usually in one visit.' },
-  { title: 'Composite veneers', detail: 'Refreshing the shape and shade of front teeth without heavy drilling.' },
-  { title: 'Clear aligners', detail: 'Discreet teeth straightening, planned around your smile.' },
-  { title: 'Emergency dental care', detail: 'Prompt help with toothache, swelling and broken teeth.' },
+// nothing here promises a treatment Dr Deesha doesn't offer. They are sorted
+// into three groups by why a patient comes in, and each description is held
+// to a few words: nine equal items with two-line descriptions were hard to
+// scan. FAQ answers stick to what the site states and to how NHS dentistry
+// works in Wales; anything practice-specific (current NHS availability,
+// private prices) points to reception rather than quoting a figure. Review
+// with Dr Deesha.
+export interface TreatmentGroup {
+  name: string
+  items: CareItem[]
+}
+
+export const treatmentGroups: TreatmentGroup[] = [
+  {
+    name: 'Everyday care',
+    items: [
+      { title: 'Dental check-ups', detail: 'A full look at teeth, gums and mouth.' },
+      { title: 'Hygiene and cleans', detail: 'Healthy gums, fewer stains.' },
+      { title: 'Tooth-coloured fillings', detail: 'Natural-looking repairs.' },
+    ],
+  },
+  {
+    name: 'Cosmetic dentistry',
+    items: [
+      { title: 'Teeth whitening', detail: 'Brighter, natural results.' },
+      { title: 'Composite bonding', detail: 'Fixes chips, gaps and worn edges.' },
+      { title: 'Composite veneers', detail: 'New shape and shade, minimal drilling.' },
+      { title: 'Clear aligners', detail: 'Discreet straightening.' },
+    ],
+  },
+  {
+    name: 'Repair and urgent',
+    items: [
+      { title: 'Crowns and bridges', detail: 'Rebuild or replace damaged teeth.' },
+      { title: 'Emergency dental care', detail: 'Fast help with pain or breakages.' },
+    ],
+  },
 ]
 
 export interface FaqItem {
