@@ -1,3 +1,5 @@
+import type { AboutParagraph } from './about'
+
 export interface CareItem {
   /** Short title, set as the row's lead */
   title: string
@@ -5,35 +7,34 @@ export interface CareItem {
   detail: string
 }
 
-// The two cards under the hero. Treatments are the ones the rest of the site
-// already names (the About copy, the case studies) plus emergency care, which
-// PRODUCT.md calls out as one of the three reasons patients arrive. Keep both
-// lists to what Dr Deesha actually offers at Smart Smiles.
-export const services: CareItem[] = [
-  {
-    title: 'Check-ups and hygiene',
-    detail: 'Thorough examinations, cleans and advice that keep small problems small.',
-  },
-  {
-    title: 'Fillings and repairs',
-    detail: 'Tooth-coloured fillings and restorations that blend in with your smile.',
-  },
-  {
-    title: 'Teeth whitening',
-    detail: 'Professional, dentist-led whitening for a brighter, natural-looking result.',
-  },
-  {
-    title: 'Composite bonding',
-    detail: 'Reshape chips, gaps and worn edges in a single, conservative visit.',
-  },
-  {
-    title: 'Clear aligners',
-    detail: 'Discreet straightening, planned around the smile you want.',
-  },
-  {
-    title: 'Emergency appointments',
-    detail: 'Prompt help when you are in pain, with a clear plan from there.',
-  },
+// The two cards under the hero. "What I offer" is prose, "Who it's for" is a
+// list. Treatments are the ones the rest of the site already names (the
+// About copy, the case studies) plus emergency care, which PRODUCT.md calls
+// out as one of the three reasons patients arrive. Keep both to what Dr
+// Deesha actually offers at Smart Smiles. Marked phrases pick up the same
+// amber underline the About section uses.
+export const offer: AboutParagraph[] = [
+  [
+    'Most visits start with the everyday: ',
+    { text: 'thorough check-ups and hygiene', emphasis: true },
+    ', and ',
+    { text: 'tooth-coloured fillings', emphasis: true },
+    ' that repair the damage without anyone being able to tell. Small problems caught early stay small, and you\'ll always know what I\'ve found and why it matters.',
+  ],
+  [
+    'When you\'re ready for more, there\'s ',
+    { text: 'professional whitening', emphasis: true },
+    ', ',
+    { text: 'composite bonding', emphasis: true },
+    ' to reshape chips, gaps and worn edges, and ',
+    { text: 'clear aligners', emphasis: true },
+    ' for discreet straightening, each planned around the smile you actually want.',
+  ],
+  [
+    'And if you\'re in pain, ',
+    { text: 'emergency appointments', emphasis: true },
+    ' get you seen promptly, with a clear plan from there.',
+  ],
 ]
 
 export const audiences: CareItem[] = [
