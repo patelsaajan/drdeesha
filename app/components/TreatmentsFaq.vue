@@ -1,12 +1,14 @@
 <template>
-  <!-- Treatments, then FAQ, stacked: treatments as a full-width grid (three
-       columns on desktop), the FAQ beneath as a single centred column. Sits
-       after About and leads into the booking panel, so the practical
-       questions are answered right before the ask. Both halves are plain
-       text in the DOM (the FAQ uses native <details>), which is what search
-       engines read; the FAQ is also described as FAQPage structured data. -->
+  <!-- Treatments, then FAQ + booking. Treatments run as a full-width grid
+       (three columns on desktop). Below them the FAQ takes 60% and the
+       booking card 40%, the card pinned beside the questions while they are
+       read; below lg the two stack, FAQ first. Sits after About and closes
+       the page body, so the practical questions are answered right beside
+       the ask. Everything is plain text in the DOM (the FAQ uses native
+       <details>), which is what search engines read; the FAQ is also
+       described as FAQPage structured data. -->
   <section id="faq" ref="root" class="relative z-20 bg-background text-foreground">
-    <div class="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-12 lg:pb-20">
+    <div class="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-12 lg:pb-28">
       <div class="flex flex-col gap-20 lg:gap-28">
 
         <div>
@@ -33,8 +35,9 @@
           </ul>
         </div>
 
-        <div class="mx-auto w-full max-w-3xl">
-          <header class="reveal text-center">
+        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+        <div>
+          <header class="reveal">
             <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
               FAQ
             </p>
@@ -63,6 +66,11 @@
               </p>
             </details>
           </div>
+        </div>
+
+        <!-- Pinned under the nav on desktop so the ask stays in view while
+             the questions are opened and read. -->
+        <BookingCta detailed class="reveal lg:sticky lg:top-28" />
         </div>
 
       </div>
