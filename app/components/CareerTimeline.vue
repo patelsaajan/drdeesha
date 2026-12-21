@@ -8,7 +8,7 @@
       <h2 class="reveal mt-5 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
         The path here.
       </h2>
-      <p class="reveal mt-4 max-w-md font-sans text-base font-light leading-relaxed text-foreground/65">
+      <p class="reveal mt-4 max-w-md font-sans text-base font-normal leading-relaxed text-foreground/80">
         The short version of my apprenticeship, from the first lecture to the chair you'll sit in.
       </p>
     </div>
@@ -71,13 +71,13 @@
               </p>
             </div>
             <div class="relative z-10 flex shrink-0 items-center gap-3 lg:mt-1">
-              <p class="font-display text-3xs uppercase tracking-label text-white/70">
+              <p class="font-display text-3xs uppercase tracking-label text-white">
                 {{ step.year }}
               </p>
               <!-- Mobile-only open/close cue; the fold below does the actual work -->
               <span
                 aria-hidden="true"
-                class="career-plus font-display text-lg font-light leading-none text-white/80 lg:hidden"
+                class="career-plus font-display text-lg font-normal leading-none text-white/90 lg:hidden"
                 :class="activeIndex === i && 'is-open'"
               >+</span>
             </div>
@@ -108,11 +108,11 @@
                   :class="step.focalPoint"
                 />
 
-                <p class="font-sans text-sm font-light leading-relaxed text-foreground/75 lg:text-base">
+                <p class="font-sans text-sm font-normal leading-relaxed text-foreground/80 lg:text-base">
                   {{ step.description }}
                 </p>
 
-                <p class="mt-auto font-display text-2xs uppercase tracking-label text-primary/45">
+                <p class="mt-auto font-display text-2xs uppercase tracking-label text-primary/75">
                   {{ step.location }}
                 </p>
               </div>

@@ -11,8 +11,8 @@
        primary cut with 10% white (usePrimaryTint(90)) — the same tinting
        device the About section and footer use, and About carries this exact
        tint so the two run on as one surface. White body copy clears AAA on
-       it; the eyebrow is white/70 rather than white/60, which lands just
-       under AA for its size. -->
+       it; the eyebrow is white/85, well clear of AA even at its small size
+       -->
   <!-- id is for the nav's scrollspy only — this panel has no nav entry of its
        own and reports as About (see `sectionAnchors`); without the tag the
        spy has nothing to watch while this panel fills the screen. -->
@@ -54,7 +54,7 @@
     </figure>
 
     <div class="flex flex-col items-start justify-center gap-6 px-6 pt-14 pb-28 sm:px-10 lg:col-span-3 lg:px-20 lg:py-24">
-      <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-white/70">
+      <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-white/85">
         Meet your dentist
       </p>
 
@@ -65,11 +65,11 @@
       </h2>
 
       <!-- Same qualification lockup as the hero and the About portrait. -->
-      <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-white/70">
+      <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-white/85">
         BChD<span class="mx-1.5 text-accent">·</span>MChD<span class="mx-1.5 text-accent">·</span>BSc<span class="mx-1.5 text-accent">·</span>PgDip
       </p>
 
-      <p class="m-0 max-w-2xl font-sans text-base font-light leading-relaxed text-white/85 lg:text-xl">
+      <p class="m-0 max-w-2xl font-sans text-base font-normal leading-relaxed text-white/90 lg:text-xl">
         I'm a general dentist at {{ practice.name }} in {{ practice.location }},
         South Wales, offering a wide range of general and cosmetic treatments
         in a calm, welcoming environment. Whether it's your first appointment

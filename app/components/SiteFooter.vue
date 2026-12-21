@@ -24,13 +24,13 @@
              like the page's actual closing argument. -->
         <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-white/70">
+            <p class="reveal font-display text-xs font-semibold uppercase tracking-eyebrow text-white/85">
               Get in touch
             </p>
             <p class="reveal mt-5 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading text-white">
               Let's find you a time.
             </p>
-            <p class="reveal mt-5 max-w-md font-sans text-base font-light leading-relaxed text-white/75">
+            <p class="reveal mt-5 max-w-md font-sans text-base font-normal leading-relaxed text-white/85">
               Whether it's a routine check-up or the smile you've been picturing, I'll make time to see you. New and returning patients always welcome.
             </p>
             <UButton
@@ -90,7 +90,7 @@
               v-for="link in sectionLinks"
               :key="link.id"
               :href="`#${link.id}`"
-              class="font-display text-2xs font-semibold uppercase tracking-label text-white/55 transition-colors hover:text-white"
+              class="font-display text-2xs font-semibold uppercase tracking-label text-white/75 transition-colors hover:text-white"
             >
               {{ link.label }}
             </a>
@@ -104,7 +104,7 @@
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="social.label"
-              class="grid size-10 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+              class="grid size-10 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
             >
               <Icon :name="social.icon" class="size-5" />
             </a>
@@ -118,7 +118,7 @@
              alt="" on the studio mark because the adjacent text already
              names it; a filled alt would have a screen reader say it twice. -->
         <div class="reveal mt-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-between sm:gap-8">
-          <div class="flex flex-col items-center gap-2 font-display text-xs uppercase tracking-label text-white/50 sm:items-start">
+          <div class="flex flex-col items-center gap-2 font-display text-xs uppercase tracking-label text-white/75 sm:items-start">
             <p>© {{ year }} Dr Deesha Dental. GDC no 309307.</p>
             <p class="flex items-center gap-3">
               {{ practice.name }}
@@ -131,7 +131,7 @@
             href="https://smfstudio.io"
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center gap-2 font-display text-2xs uppercase tracking-label text-white/40 transition-colors hover:text-white/75"
+            class="group flex items-center gap-2 font-display text-2xs uppercase tracking-label text-white/65 transition-colors hover:text-white/85"
           >
             <!-- Hotlinked from smfstudio.io on purpose: the studio mark stays
                  in step with the studio's own branding without re-shipping the

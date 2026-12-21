@@ -36,13 +36,13 @@
           >
             <span
               class="font-display text-xs font-semibold tracking-label tabular-nums transition-colors duration-300"
-              :class="i === active ? 'text-primary' : 'text-foreground/30'"
+              :class="i === active ? 'text-primary' : 'text-foreground/60'"
             >
               0{{ i + 1 }}
             </span>
             <span
               class="font-serif text-[clamp(1.15rem,1.6vw,1.45rem)] font-normal leading-snug tracking-heading transition-colors duration-300"
-              :class="i === active ? 'text-foreground' : 'text-foreground/35 group-hover:text-foreground/60'"
+              :class="i === active ? 'text-foreground' : 'text-foreground/65 group-hover:text-foreground/80'"
             >
               {{ topic.label }}
             </span>
@@ -61,7 +61,7 @@
           class="about-topic border-t border-foreground/10 py-10 first:border-t-0 first:pt-0 lg:border-t-0 lg:py-[9dvh] lg:first:pt-0"
           :class="i === active && 'is-active'"
         >
-          <p class="m-0 flex items-baseline gap-3 font-display text-2xs font-semibold uppercase tracking-label text-foreground/50">
+          <p class="m-0 flex items-baseline gap-3 font-display text-2xs font-semibold uppercase tracking-label text-foreground/70">
             <span class="text-primary tabular-nums lg:hidden">0{{ i + 1 }}</span>
             <span><span class="lg:hidden">{{ topic.label }} · </span>{{ topic.hint }}</span>
           </p>
@@ -71,7 +71,7 @@
           <p
             v-for="(para, n) in topic.body"
             :key="n"
-            class="m-0 mt-5 max-w-xl font-sans text-base font-light leading-relaxed text-foreground/80 lg:text-lg"
+            class="m-0 mt-5 max-w-xl font-sans text-base font-normal leading-relaxed text-foreground/85 lg:text-lg"
           >
             <template v-for="(run, r) in runsOf(para)" :key="r">
               <em v-if="run.emphasis" :class="EMPHASIS">{{ run.text }}</em>
@@ -82,10 +82,10 @@
           <template v-if="topic.booking">
             <div class="mt-8 grid max-w-xl gap-6 border-t border-foreground/10 pt-6 sm:grid-cols-2">
               <div>
-                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary/70">
+                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
                   Where
                 </p>
-                <address class="m-0 mt-3 font-sans text-base font-light not-italic leading-relaxed text-foreground/80">
+                <address class="m-0 mt-3 font-sans text-base font-normal not-italic leading-relaxed text-foreground/85">
                   {{ practice.name }}<br>
                   {{ practice.address.street }}<br>
                   {{ practice.address.locality }}<br>
@@ -93,10 +93,10 @@
                 </address>
               </div>
               <div>
-                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary/70">
+                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
                   When
                 </p>
-                <dl class="m-0 mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-sans text-base font-light leading-relaxed text-foreground/80">
+                <dl class="m-0 mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-sans text-base font-normal leading-relaxed text-foreground/85">
                   <template v-for="g in hourGroups" :key="g.label">
                     <dt>{{ g.label }}</dt>
                     <dd class="m-0">{{ g.open && g.close ? `${formatTime(g.open)} – ${formatTime(g.close)}` : 'Closed' }}</dd>
@@ -222,7 +222,7 @@ onUnmounted(() => {
    spotlight passes; the slow ease is what makes it read as the text coming
    up to meet you rather than switching on. */
 .about-topic {
-  opacity: 0.25;
+  opacity: 0.4;
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .about-topic.is-active {

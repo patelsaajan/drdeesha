@@ -102,7 +102,7 @@
         /></svg></span></span>
       </h1>
 
-      <p class="hero-rise m-0 max-w-xl shrink-0 font-sans text-base font-normal leading-relaxed text-foreground/70 lg:text-lg">
+      <p class="hero-rise m-0 max-w-xl shrink-0 font-sans text-base font-normal leading-relaxed text-foreground/80 lg:text-lg">
         General and cosmetic dentistry by Dr Deesha at {{ practice.name }} in
         {{ practice.location }}, delivered calmly, carefully, and at your pace.
       </p>

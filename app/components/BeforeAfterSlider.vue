@@ -56,8 +56,8 @@
              two vertical bars this used to be, which looked like a pause
              button and had nothing to do with dragging. -->
         <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-          <path d="M5 1 L1 5 L5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-foreground/50" />
-          <path d="M9 1 L13 5 L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-foreground/50" />
+          <path d="M5 1 L1 5 L5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-foreground/70" />
+          <path d="M9 1 L13 5 L9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-foreground/70" />
         </svg>
       </div>
 

@@ -9,7 +9,7 @@
         <h2 class="reveal mt-5 font-serif text-[clamp(2rem,4vw,3.25rem)] font-normal leading-heading tracking-heading">
           Smiles, up close.
         </h2>
-        <p class="reveal mt-4 font-sans text-base font-light leading-relaxed text-foreground/65">
+        <p class="reveal mt-4 font-sans text-base font-normal leading-relaxed text-foreground/80">
           A few of my recent cases. Open one to see the before, the after, and how I did it.
         </p>
       </header>
@@ -106,7 +106,7 @@
           <button
             type="button"
             aria-label="Close case"
-            class="grid size-9 shrink-0 place-items-center rounded-full text-lg text-foreground/50 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+            class="grid size-9 shrink-0 place-items-center rounded-full text-lg text-foreground/70 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
             @click="open = false"
           >
             &times;
@@ -117,13 +117,13 @@
       <template v-if="selected" #body>
         <LazyBeforeAfterSlider :before="selected.before" :after="selected.after" :label="selected.title" />
 
-        <p class="mt-7 font-sans text-base font-light leading-relaxed text-foreground/75">
+        <p class="mt-7 font-sans text-base font-normal leading-relaxed text-foreground/80">
           {{ selected.description }}
         </p>
 
         <dl class="mt-8 grid grid-cols-3 gap-4 border-t border-foreground/10 pt-6">
           <div v-for="fact in selected.meta" :key="fact.label">
-            <dt class="font-display text-3xs uppercase tracking-label text-foreground/45">
+            <dt class="font-display text-3xs uppercase tracking-label text-foreground/65">
               {{ fact.label }}
             </dt>
             <dd class="mt-1 font-serif text-lg leading-tight text-foreground">

@@ -57,7 +57,7 @@
         type="button"
         class="site-btn flex h-full min-w-0 cursor-pointer items-center justify-start overflow-hidden whitespace-nowrap px-4 font-display text-2xs font-semibold uppercase tracking-label"
         :class="[
-          section.id === current.id ? 'bg-primary/12 text-primary' : 'bg-transparent text-foreground/50 hover:text-foreground',
+          section.id === current.id ? 'bg-primary/12 text-primary' : 'bg-transparent text-foreground/70 hover:text-foreground',
           expanded && i > 0 && 'border-l border-black/8',
         ]"
         :style="{
@@ -143,7 +143,7 @@
             <button
               type="button"
               class="menu-item flex min-h-11 w-full cursor-pointer items-center rounded-md px-4 font-display text-2xs font-semibold uppercase tracking-label"
-              :class="section.id === current.id ? 'bg-primary/12 text-primary' : 'text-foreground/60'"
+              :class="section.id === current.id ? 'bg-primary/12 text-primary' : 'text-foreground/75'"
               :style="{ transitionDelay: menuStagger(i) }"
               @click="jumpTo(section.id)"
             >

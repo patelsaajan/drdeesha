@@ -9,13 +9,13 @@
     aria-label="Book an appointment"
   >
     <div class="max-w-2xl">
-      <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary/70">
+      <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary">
         {{ practice.name }}<span class="mx-1.5 text-accent">·</span>{{ practice.location }}
       </p>
       <h3 class="m-0 mt-4 font-serif text-[clamp(1.5rem,2.4vw,2.125rem)] font-normal leading-snug tracking-heading text-foreground">
         Ready when you are.
       </h3>
-      <p class="m-0 mt-3 font-sans text-base font-light leading-relaxed text-foreground/70">
+      <p class="m-0 mt-3 font-sans text-base font-normal leading-relaxed text-foreground/80">
         Whether it's a check-up you've been putting off or the smile you've been
         thinking about for years, book a visit and we'll take it from there, at
         your pace.

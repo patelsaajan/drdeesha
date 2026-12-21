@@ -33,7 +33,7 @@
           :style="card.dark ? { backgroundColor: usePrimaryTint(90) } : undefined"
           :aria-labelledby="`services-${card.id}`"
         >
-          <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label" :class="card.dark ? 'text-white/70' : 'text-primary/70'">
+          <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label" :class="card.dark ? 'text-white/85' : 'text-primary'">
             {{ card.eyebrow }}
           </p>
           <h3
@@ -42,7 +42,7 @@
           >
             {{ card.heading }}
           </h3>
-          <p class="m-0 mt-3 font-sans text-base font-light leading-relaxed" :class="card.dark ? 'text-white/80' : 'text-foreground/70'">
+          <p class="m-0 mt-3 font-sans text-base font-normal leading-relaxed" :class="card.dark ? 'text-white/90' : 'text-foreground/80'">
             {{ card.intro }}
           </p>
 
@@ -52,7 +52,7 @@
             <p
               v-for="(para, n) in card.body"
               :key="n"
-              class="m-0 mt-5 font-sans text-base font-light leading-relaxed text-foreground/80 first:mt-0 lg:text-[1.0625rem]"
+              class="m-0 mt-5 font-sans text-base font-normal leading-relaxed text-foreground/85 first:mt-0 lg:text-[1.0625rem]"
             >
               <template v-for="(run, r) in runsOf(para)" :key="r">
                 <em v-if="run.emphasis" class="not-italic text-foreground underline decoration-accent decoration-1 underline-offset-4">{{ run.text }}</em>
@@ -74,7 +74,7 @@
                 <span class="block font-serif text-lg font-normal leading-snug tracking-heading">
                   {{ item.title }}
                 </span>
-                <span class="mt-1 block font-sans text-sm font-light leading-relaxed text-white/75">
+                <span class="mt-1 block font-sans text-sm font-normal leading-relaxed text-white/85">
                   {{ item.detail }}
                 </span>
               </span>

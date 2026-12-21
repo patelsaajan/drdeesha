@@ -23,7 +23,7 @@
         </span>
         <span
           v-if="item.id === 'map' && status"
-          class="font-display text-3xs uppercase tracking-label text-white/70"
+          class="font-display text-3xs uppercase tracking-label text-white/85"
         >
           {{ status.label }}
         </span>
@@ -45,7 +45,7 @@
           <!-- Opening hours -->
           <dl class="pointer-events-none absolute inset-x-0 bottom-0 grid gap-y-1 bg-linear-to-t from-black/90 via-black/70 to-transparent p-5 pt-32">
             <div v-for="g in hourGroups" :key="g.label" class="flex items-baseline justify-between gap-3 font-display text-3xs uppercase tracking-label">
-              <dt class="text-white/70">{{ g.label }}</dt>
+              <dt class="text-white/85">{{ g.label }}</dt>
               <dd class="m-0 text-white">{{ g.open && g.close ? `${formatTime(g.open)} – ${formatTime(g.close)}` : 'Closed' }}</dd>
             </div>
           </dl>

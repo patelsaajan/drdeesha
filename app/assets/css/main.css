@@ -40,9 +40,10 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-serif: "Bodoni Moda", Georgia, serif;
 
-  /* Type scale — sub-xs labels (no standard exists below text-xs) */
-  --text-3xs: 0.625rem;
-  --text-2xs: 0.6875rem;
+  /* Type scale — small labels. Floors at 11px and 12px: the caps labels run
+     on wide tracking, and anything smaller was hard to read. */
+  --text-3xs: 0.6875rem;
+  --text-2xs: 0.75rem;
 
   /* Letter-spacing */
   --tracking-eyebrow: 0.35em;

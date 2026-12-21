@@ -47,7 +47,7 @@
         </article>
       </UCarousel>
 
-      <p class="reveal mt-6 font-display text-2xs uppercase tracking-label tabular-nums text-foreground/45">
+      <p class="reveal mt-6 font-display text-2xs uppercase tracking-label tabular-nums text-foreground/65">
         {{ slide + 1 }} / {{ mobileTestimonials.length }}
       </p>
     </div>
