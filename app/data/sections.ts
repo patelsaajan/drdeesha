@@ -31,7 +31,7 @@ export interface SectionAnchor {
 // Process film is the lead-in to the clinical work so it reports as Cases.
 //
 // Order is load-bearing — the pick is "last block in page order crossing the
-// pivot", which is what keeps the permanently-pinned hero from winning every
+// pivot", which is what keeps a pinned block (Services) from winning every
 // comparison.
 export const sectionAnchors: SectionAnchor[] = [
   { id: 'home', navId: 'home' },

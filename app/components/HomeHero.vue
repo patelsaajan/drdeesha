@@ -4,10 +4,9 @@
        it's dragged; each card is scaled and tilted by its distance from the
        viewport's centre line so the row reads as bending around a cylinder
        rather than sliding flat. -->
-  <!-- Sticky at z-0 so the section below can slide up over it as a curtain,
-       the same layering trick the footer uses over the testimonials. It stays
-       stuck for the rest of the page rather than unsticking, but every later
-       section is opaque and paints above it, so it's only ever visible here. -->
+  <!-- Not pinned: the hero scrolls away normally and the Services section
+       follows it in plain document flow. Services is the layer that pins, and
+       the Meet panel is what slides over it. -->
   <!-- --card-w is capped by height as well as width: on the vw term alone the
        row grows tall enough on a short laptop (1440x800) to push the CTA
        below the fold, so the dvh term caps the card's own height and the
@@ -17,7 +16,7 @@
   <section
     id="home"
     ref="heroRoot"
-    class="hero-root sticky top-0 z-0 flex min-h-dvh flex-col items-center gap-4 overflow-hidden bg-background pt-[clamp(4rem,9dvh,6rem)] pb-28 lg:gap-5 lg:pb-8"
+    class="hero-root relative z-0 flex min-h-dvh flex-col items-center gap-4 overflow-hidden bg-background pt-[clamp(4rem,9dvh,6rem)] pb-28 lg:gap-5 lg:pb-8"
   >
     <div class="flex w-full shrink-0 flex-col items-center gap-3 px-6 text-center">
       <!-- Accent pill. Text is primary, not white: accent sits at ~2:1 against

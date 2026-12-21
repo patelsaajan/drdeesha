@@ -23,6 +23,9 @@ export interface AboutTopic {
    *  label properly, short enough to hold the section's rhythm. Each entry is
    *  a string, or a list of runs when a phrase inside it carries emphasis. */
   body: AboutParagraph[]
+  /** Closes the entry with the practice's address, opening hours and the
+   *  booking button, drawn from app/data/contact.ts */
+  booking?: true
 }
 
 // The mosaic that used to fill this section, rewritten as four answers: the
@@ -78,5 +81,16 @@ export const aboutTopics: AboutTopic[] = [
       'If it\'s been years since your last check-up, you won\'t get a lecture. Just a clear plan, and a bit of credit for showing up.',
       'We can go at whatever pace suits you: a look and a conversation first, treatment only once you\'re ready for it.',
     ],
+  },
+  {
+    id: 'booking',
+    label: 'How to book',
+    hint: 'Online, by phone or in person',
+    heading: 'Booking is the easy part.',
+    body: [
+      'Appointments are booked through Smart Smiles\' online portal, where you can pick a time that suits you. If you\'d rather talk it through first, call or pop into reception and the team will find you a slot.',
+      'New patients are always welcome. Mention you\'d like to see me and you\'ll be booked in with me directly.',
+    ],
+    booking: true,
   },
 ]

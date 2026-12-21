@@ -8,8 +8,8 @@
          desktop the left column (heading and topic rail) pins for the ride
          while the right column scrolls past it; below lg the rail drops out
          and the topics simply stack, each carrying its own number and label.
-         The booking CTA closes the right column, so it arrives as the last
-         topic is read. -->
+         The last topic, How to book, carries the address, opening hours and
+         the booking button, so the section ends on the action. -->
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 
       <!-- Left: pinned on desktop -->
@@ -53,7 +53,7 @@
       <!-- Right: scrolls past the pinned left. The top and bottom padding
            on desktop let the first and last topics reach the middle of the
            screen, where the spotlight picks them up. -->
-      <div class="pt-12 pb-24 lg:pt-[38dvh] lg:pb-[16dvh]">
+      <div class="pt-12 pb-12 lg:pt-[38dvh] lg:pb-[12dvh]">
         <article
           v-for="(topic, i) in aboutTopics"
           :key="topic.id"
@@ -78,9 +78,41 @@
               <template v-else>{{ run.text }}</template>
             </template>
           </p>
-        </article>
 
-        <BookingCta align="start" class="mt-4 lg:mt-[4dvh]" />
+          <template v-if="topic.booking">
+            <div class="mt-8 grid max-w-xl gap-6 border-t border-foreground/10 pt-6 sm:grid-cols-2">
+              <div>
+                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary/70">
+                  Where
+                </p>
+                <address class="m-0 mt-3 font-sans text-base font-light not-italic leading-relaxed text-foreground/80">
+                  {{ practice.name }}<br>
+                  {{ practice.address.street }}<br>
+                  {{ practice.address.locality }}<br>
+                  {{ practice.address.postcode }}
+                </address>
+              </div>
+              <div>
+                <p class="m-0 font-display text-2xs font-semibold uppercase tracking-label text-primary/70">
+                  When
+                </p>
+                <dl class="m-0 mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-sans text-base font-light leading-relaxed text-foreground/80">
+                  <template v-for="g in hourGroups" :key="g.label">
+                    <dt>{{ g.label }}</dt>
+                    <dd class="m-0">{{ g.open && g.close ? `${formatTime(g.open)} – ${formatTime(g.close)}` : 'Closed' }}</dd>
+                  </template>
+                </dl>
+              </div>
+            </div>
+
+            <a
+              :href="practice.bookingHref"
+              class="mt-8 inline-flex w-fit items-center rounded-lg bg-primary px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-label text-white outline-none transition-colors duration-250 ease-out hover:bg-accent hover:text-primary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Book an appointment
+            </a>
+          </template>
+        </article>
       </div>
     </div>
   </section>
@@ -89,6 +121,29 @@
 <script setup lang="ts">
 import type { AboutParagraph } from '../data/about'
 import { aboutTopics } from '../data/about'
+import { practice } from '../data/contact'
+
+// Consecutive days with the same hours collapse to one row (Mon – Thu), the
+// same grouping the footer's location card uses. Short day names keep the
+// two-column block narrow enough to sit beside the address.
+const hourGroups = practice.hours.reduce<{ label: string, open: string | null, close: string | null }[]>((groups, d) => {
+  const day = d.day.slice(0, 3)
+  const last = groups[groups.length - 1]
+  if (last && last.open === d.open && last.close === d.close) {
+    const [start] = last.label.split(' – ')
+    last.label = `${start} – ${day}`
+  } else {
+    groups.push({ label: day, open: d.open, close: d.close })
+  }
+  return groups
+}, [])
+
+function formatTime(t: string) {
+  const [h = 0, m = 0] = t.split(':').map(Number)
+  const period = h >= 12 ? 'pm' : 'am'
+  const h12 = h % 12 === 0 ? 12 : h % 12
+  return m === 0 ? `${h12}${period}` : `${h12}:${String(m).padStart(2, '0')}${period}`
+}
 
 // The one emphasis device this section uses: a hairline amber rule under the
 // marked phrase, offset clear of the descenders. It borrows the hero's stroke
