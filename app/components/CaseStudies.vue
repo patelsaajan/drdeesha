@@ -27,7 +27,7 @@
           :key="study.id"
           type="button"
           :aria-label="`${study.title} — ${study.treatment}`"
-          class="reveal case-card group relative overflow-hidden rounded-xl bg-foreground text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
+          class="reveal case-card group relative cursor-pointer overflow-hidden rounded-xl bg-foreground text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2"
           :class="cardClass(i)"
           @click="openCase(study)"
         >
