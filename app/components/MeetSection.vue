@@ -1,16 +1,16 @@
 <template>
-  <!-- Slides up over the sticky hero as a curtain — z-10 paints it above the
-       hero's z-0, so scrolling draws this section across a stationary hero
-       rather than pushing it away. Same layering device the footer uses over
-       the pinned testimonials. The slide *is* the entrance, so there's no
-       fade-up reveal on top of it.
+  <!-- Follows the Reviews section and, on lg, slides up over its pinned
+       deck as a curtain: lg:z-30 paints it above the pin's z-20, and
+       TestimonialsSection pulls this panel's flow position up by the deck's
+       height (a JS-managed negative margin-top) so it enters as the row
+       scrub finishes. Below lg there's no pin, so it scrolls in normally.
+       The slide *is* the entrance, so there's no fade-up reveal on top.
 
        Full-viewport introduction directly under the hero: the studio portrait
        claims the left third, and the remaining two thirds carry the name, the
        qualification lockup, a short bio and her pull-quote. The ground is
        primary cut with 10% white (usePrimaryTint(90)) — the same tinting
-       device the About section and footer use, and About carries this exact
-       tint so the two run on as one surface. White body copy clears AAA on
+       device the footer uses. White body copy clears AAA on
        it; the eyebrow is white/85, well clear of AA even at its small size
        -->
   <!-- id is for the nav's scrollspy only — this panel has no nav entry of its
@@ -18,7 +18,7 @@
        spy has nothing to watch while this panel fills the screen. -->
   <section
     id="meet"
-    class="relative z-10 grid min-h-dvh w-full overflow-hidden lg:grid-cols-5"
+    class="relative z-10 grid min-h-dvh w-full overflow-hidden lg:z-30 lg:grid-cols-5"
     :style="{ backgroundColor: usePrimaryTint(90) }"
   >
     <!-- The 2/5 : 3/5 split only exists on lg: below it it becomes a stack, the

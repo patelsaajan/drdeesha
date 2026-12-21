@@ -55,8 +55,8 @@
     <!-- Desktop: pinned (scroll locked) until the row-scrub finishes: the top
          and bottom rows slide right, the middle row slides left, each
          revealing cards that start hidden off one edge. The pin then holds
-         for one extra viewport while the footer — z-raised above this
-         section on lg (see SiteFooter.vue) — pulls up over it like a
+         for one extra viewport while the next section — z-raised above
+         this one on lg (see MeetSection.vue) — pulls up over it like a
          curtain, so the section exits covered rather than scrolled past. -->
     <div ref="desk" class="hidden min-h-dvh flex-col overflow-x-clip lg:flex">
       <!-- Reserved band: exactly the top 1/5 of the section, eyebrow + heading
@@ -199,17 +199,20 @@ onMounted(() => {
     // in the first tenth of the scroll and read as twitchy. The longer pin
     // stretches the same distance over half again as much scroll, and the
     // gentler quadratic flattens the opening burst, while still
-    // decelerating into the finish: by the point the footer's top edge
+    // decelerating into the finish: by the point the curtain's top edge
     // crosses into view the rows are ~97% home and creeping, so the
     // curtain starts climbing while the cards drift the last few pixels.
-    // The footer's flow position is pulled up by the deck's full MEASURED
+    // The next section's flow position is pulled up by the deck's full MEASURED
     // height — not 100dvh, because on shorter viewports the deck runs
     // taller than one viewport and that difference opens a dead-scroll gap
-    // between rows and curtain. With margin -deskHeight the footer's top
+    // between rows and curtain. With margin -deskHeight its top
     // lands one viewport below the screen bottom exactly one viewport
     // before the pin ends, whatever the pin distance, so it fully covers
     // the screen at the moment the pin releases.
-    const footerEl = document.getElementById('contact')
+    // The curtain is whatever section follows this one in the page (the
+    // Meet panel at present), so reordering the page doesn't need this
+    // file touched. That section carries lg:z-30 to paint above the pin.
+    const footerEl = root.value?.nextElementSibling as HTMLElement | null
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -246,7 +249,7 @@ onMounted(() => {
     // 4.5 viewports and the rows' 1.4 lands at 4.2 viewports of scroll.
     tl.to({}, { duration: 0.5 }, 1)
 
-    // Leaving lg: hand the footer its normal flow position back.
+    // Leaving lg: hand the next section its normal flow position back.
     return () => {
       if (footerEl) footerEl.style.marginTop = ''
     }

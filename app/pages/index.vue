@@ -4,12 +4,15 @@
     <main>
       <HomeHero />
       <ServicesSection />
-      <MeetSection />
-      <AboutSection />
+      <!-- Patient journey: what she offers, then proof (her work, then what
+           patients say), then who she is (Meet, Experience, About), with
+           About closing on How to book straight into the contact footer. -->
       <!-- <ProcessVideo /> -->
       <CaseStudies />
-      <CareerTimeline />
       <TestimonialsSection />
+      <MeetSection />
+      <CareerTimeline />
+      <AboutSection />
     </main>
     <SiteFooter />
   </div>

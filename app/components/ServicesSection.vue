@@ -1,7 +1,7 @@
 <template>
   <!-- Two cards straight under the hero: what Dr Deesha offers, and who she
-       sees. Follows the hero in normal flow, then pins so the Meet panel
-       (z-10) slides up over it as a curtain.
+       sees. Follows the hero in normal flow, then pins so Selected work
+       (z-20) slides up over it as a curtain.
 
        Sticky by its *bottom* edge rather than its top: the section can be
        taller than the screen (always on a phone, where the cards stack), and a

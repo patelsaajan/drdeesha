@@ -8,10 +8,12 @@ export interface SiteSection {
 // jump targets and the footer's quick links both derive from it.
 export const siteSections: SiteSection[] = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'cases', label: 'Cases' },
-  { id: 'experience', label: 'Experience' },
   { id: 'testimonials', label: 'Reviews' },
+  // About jumps to the Meet panel, where her story starts; the About
+  // section itself sits after Experience and reports as About too.
+  { id: 'meet', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -36,11 +38,11 @@ export interface SectionAnchor {
 export const sectionAnchors: SectionAnchor[] = [
   { id: 'home', navId: 'home' },
   { id: 'services', navId: 'home' },
-  { id: 'meet', navId: 'about' },
-  { id: 'about', navId: 'about' },
   { id: 'process', navId: 'cases' },
   { id: 'cases', navId: 'cases' },
-  { id: 'experience', navId: 'experience' },
   { id: 'testimonials', navId: 'testimonials' },
+  { id: 'meet', navId: 'meet' },
+  { id: 'experience', navId: 'experience' },
+  { id: 'about', navId: 'meet' },
   { id: 'contact', navId: 'contact' },
 ]
