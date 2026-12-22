@@ -97,7 +97,7 @@
 
       <BookingCta
         class="reveal mt-5 lg:mt-6"
-        title="Thinking about a smile makeover?"
+        title="A smile makeover starts with a conversation."
         :body="`Book a cosmetic dentistry consultation at ${practice.name} in ${practice.location}. We'll look at your teeth together and talk through what's realistic, what it involves and what it costs.`"
       />
     </div>
