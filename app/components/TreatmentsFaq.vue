@@ -4,8 +4,8 @@
        booking card 40%, the card pinned beside the questions while they are
        read; below lg the two stack, FAQ first. Sits after About and closes
        the page body, so the practical questions are answered right beside
-       the ask. Everything is plain text in the DOM (the FAQ uses native
-       <details>), which is what search engines read; the FAQ is also
+       the ask. Everything is plain text in the DOM (closed FAQ answers
+       included), which is what search engines read; the FAQ is also
        described as FAQPage structured data. -->
   <section id="faq" ref="root" class="relative z-20 bg-background text-foreground">
     <div class="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-12 lg:pb-28">
@@ -50,25 +50,44 @@
             </h2>
           </header>
           <div class="reveal mt-10">
-            <!-- Native <details>: keyboard and screen-reader support for free,
-                 and the answers stay in the HTML whether open or not. The first
-                 one starts open so the pattern is obvious. -->
-            <details
+            <!-- h3 > button + region, the standard accordion pattern, rather
+                 than native <details>: <details> snaps open and shut, and its
+                 height can't be transitioned reliably across browsers. The
+                 answers stay in the HTML whether open or not, so search
+                 engines still read them. One open at a time; the first starts
+                 open so the pattern is obvious. -->
+            <div
               v-for="(f, i) in faqs"
               :key="f.q"
-              class="faq-item group border-t border-foreground/10"
-              :open="i === 0"
+              class="faq-item border-t border-foreground/10"
+              :class="openIndex === i && 'is-open'"
             >
-              <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-4 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset">
-                <h3 class="m-0 font-serif text-lg font-normal leading-snug tracking-heading">
+              <h3 class="m-0">
+                <button
+                  :id="`faq-trigger-${i}`"
+                  type="button"
+                  class="flex w-full cursor-pointer items-baseline justify-between gap-6 py-4 text-left font-serif text-lg font-normal leading-snug tracking-heading text-foreground outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+                  :aria-expanded="openIndex === i"
+                  :aria-controls="`faq-panel-${i}`"
+                  @click="toggle(i)"
+                >
                   {{ f.q }}
-                </h3>
-                <span class="faq-glyph relative block size-3 shrink-0 self-center text-primary" aria-hidden="true" />
-              </summary>
-              <p class="m-0 pb-5 font-sans text-base font-normal leading-relaxed text-foreground/80">
-                {{ f.a }}
-              </p>
-            </details>
+                  <span class="faq-glyph relative block size-3 shrink-0 self-center text-primary" aria-hidden="true" />
+                </button>
+              </h3>
+              <div
+                :id="`faq-panel-${i}`"
+                role="region"
+                :aria-labelledby="`faq-trigger-${i}`"
+                class="faq-panel grid"
+              >
+                <div class="min-h-0 overflow-hidden">
+                  <p class="m-0 pb-5 font-sans text-base font-normal leading-relaxed text-foreground/80">
+                    {{ f.a }}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -87,6 +106,13 @@ import { faqs, treatmentGroups } from '../data/faq'
 
 const root = ref<HTMLElement | null>(null)
 useSectionReveal(root)
+
+// One open answer at a time: a single index is the whole state, so opening
+// one closes the last by construction. Re-clicking the open one closes it.
+const openIndex = ref<number | null>(0)
+function toggle(i: number) {
+  openIndex.value = openIndex.value === i ? null : i
+}
 
 useHead({
   script: [
@@ -113,8 +139,29 @@ useHead({
   }
 }
 
-.faq-item summary::-webkit-details-marker {
-  display: none;
+/* The row grows 0fr -> 1fr with the answer clipped inside it, the same
+   height device the mobile nav and career deck use: `height: auto` can't be
+   transitioned, and a fixed max-height either clips the longest answer or
+   coasts through empty space. The answer fades a beat behind the growth, so
+   a half-open panel reads as arriving rather than as text sliced by the clip
+   line. visibility keeps a closed answer out of the tab order and away from
+   screen readers; it flips only after the close has finished. */
+.faq-panel {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s linear 0.45s;
+}
+.faq-item.is-open .faq-panel > div {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s ease 0.08s, visibility 0s;
 }
 
 /* Plus folding into a minus, the same glyph the site uses elsewhere for
@@ -140,11 +187,14 @@ useHead({
   width: 1.5px;
   margin-left: -0.75px;
 }
-.faq-item[open] .faq-glyph::after {
+.faq-item.is-open .faq-glyph::after {
   transform: scaleY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .faq-panel,
+  .faq-panel > div,
+  .faq-item.is-open .faq-panel > div,
   .faq-glyph::before,
   .faq-glyph::after {
     transition: none;
