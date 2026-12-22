@@ -42,6 +42,9 @@ export default defineNuxtConfig({
   // every request (and a static host just serves the file).
   routeRules: {
     '/': { prerender: true },
+    // Written out by server/routes/llms.txt.ts from the page's data files;
+    // baked at build time for the same reason as the page itself.
+    '/llms.txt': { prerender: true },
   },
 
   // Retina candidates. Without this the hero row's srcset topped out at the
