@@ -44,16 +44,23 @@ export const treatmentGroups: TreatmentGroup[] = [
 export interface FaqItem {
   q: string
   a: string
+  /** Shown on the page but kept out of the structured data and llms.txt.
+   *  Set on the NHS availability and fees answers, which Saajan asked to
+   *  hold back from both (2026-12-22) until they are confirmed with the
+   *  practice. Remove the flag to publish the answer there too. */
+  pageOnly?: true
 }
 
 export const faqs: FaqItem[] = [
   {
     q: 'Do you see NHS and private patients?',
     a: 'Yes. Dr Deesha treats both NHS and private patients at Smart Smiles in Ystrad Mynach. NHS availability changes over time, so contact reception to check whether NHS places are open right now.',
+    pageOnly: true,
   },
   {
     q: 'How much does treatment cost?',
     a: 'NHS dentistry in Wales is charged in set bands, depending on the treatment you need. Private fees depend on the treatment, and you\'ll always get a written plan with the costs before anything starts.',
+    pageOnly: true,
   },
   {
     q: 'I\'m nervous about the dentist. Can you help?',
@@ -76,3 +83,7 @@ export const faqs: FaqItem[] = [
     a: 'Of course. Bring any X-rays, treatment plans or photos from another practice, and you\'ll get an honest view of what\'s realistic, what it involves and what it costs.',
   },
 ]
+
+/** The FAQs that may be repeated outside the page: FAQPage JSON-LD and
+ *  llms.txt read this list, the visible accordion reads `faqs`. */
+export const publishedFaqs = faqs.filter(f => !f.pageOnly)

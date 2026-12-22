@@ -102,7 +102,7 @@
 </template>
 
 <script setup lang="ts">
-import { faqs, treatmentGroups } from '../data/faq'
+import { faqs, publishedFaqs, treatmentGroups } from '../data/faq'
 
 const root = ref<HTMLElement | null>(null)
 useSectionReveal(root)
@@ -121,7 +121,7 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        'mainEntity': faqs.map(f => ({
+        'mainEntity': publishedFaqs.map(f => ({
           '@type': 'Question',
           'name': f.q,
           'acceptedAnswer': { '@type': 'Answer', 'text': f.a },

@@ -3,7 +3,7 @@ import type { AboutParagraph } from '../../app/data/about'
 import { careerSteps } from '../../app/data/career'
 import { featuredCases } from '../../app/data/cases'
 import { practice } from '../../app/data/contact'
-import { faqs, treatmentGroups } from '../../app/data/faq'
+import { publishedFaqs, treatmentGroups } from '../../app/data/faq'
 import { audiences, offer } from '../../app/data/services'
 import { dentist, site, siteUrl } from '../../app/data/site'
 import { testimonials } from '../../app/data/testimonials'
@@ -91,7 +91,7 @@ ${testimonials.map(t => `- "${t.quote}" (${t.name})`).join('\n')}
 
 ## Frequently asked questions
 
-${faqs.map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+${publishedFaqs.map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ## Links
 
