@@ -1,9 +1,13 @@
 <template>
-  <!-- The page's booking prompt, in two forms so the wording and button can't
+  <!-- The page's booking prompt, in three forms so the wording and button can't
        drift apart.
 
        Default (under the Services cards): a full-width white panel, title and
        a line of reassurance on the left, button on the right.
+
+       `slim` (under the Case studies cards): title and button only, on the
+       same deep primary ground as `detailed`. The cards above it have
+       already done the explaining.
 
        `detailed` (beside the FAQ, 40% column): a tall card on the deep
        primary ground the Meet panel and the "Who it's for" card use, carrying
@@ -64,6 +68,23 @@
   </aside>
 
   <aside
+    v-else-if="slim"
+    class="flex w-full flex-col gap-6 rounded-2xl p-7 text-white shadow-card sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:p-10"
+    :style="{ backgroundColor: usePrimaryTint(90) }"
+    aria-label="Book an appointment"
+  >
+    <h3 class="m-0 font-serif text-[clamp(1.5rem,2.4vw,2.125rem)] font-normal leading-snug tracking-heading">
+      {{ title }}
+    </h3>
+    <a
+      :href="practice.bookingHref"
+      class="inline-flex w-fit shrink-0 items-center rounded-lg bg-white px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-label text-primary outline-none transition-colors duration-250 ease-out hover:bg-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+    >
+      Book an appointment
+    </a>
+  </aside>
+
+  <aside
     v-else
     class="flex w-full flex-col gap-6 rounded-2xl border border-primary/10 bg-white p-7 shadow-card sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:p-10"
     aria-label="Book an appointment"
@@ -76,7 +97,9 @@
         {{ title }}
       </h3>
       <p class="m-0 mt-3 font-sans text-base font-normal leading-relaxed text-foreground/80">
-        {{ body }}
+        Whether it's a check-up you've been putting off or the smile you've been
+        thinking about for years, book a visit and we'll take it from there, at
+        your pace.
       </p>
     </div>
 
@@ -92,13 +115,12 @@
 <script setup lang="ts">
 import { practice } from '../data/contact'
 
-// title and body apply to the default panel only, so a section can word the
-// ask for its own context (the Case studies section does) while the layout
-// and button stay shared.
-withDefaults(defineProps<{ detailed?: boolean, title?: string, body?: string }>(), {
+// title applies to the default and slim panels, so a section can word the ask
+// for its own context while the layout and button stay shared.
+withDefaults(defineProps<{ detailed?: boolean, slim?: boolean, title?: string }>(), {
   detailed: false,
+  slim: false,
   title: 'Ready when you are.',
-  body: 'Whether it\'s a check-up you\'ve been putting off or the smile you\'ve been thinking about for years, book a visit and we\'ll take it from there, at your pace.',
 })
 
 // Consecutive days with the same hours collapse to one row (Mon – Thu), the

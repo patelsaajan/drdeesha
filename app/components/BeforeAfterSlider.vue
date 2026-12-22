@@ -1,10 +1,17 @@
 <template>
   <!-- data-vaul-no-drag: stop the enclosing Vaul drawer from reading a slider
-       drag (or an image swipe) as a swipe-to-dismiss and closing itself. -->
+       drag (or an image swipe) as a swipe-to-dismiss and closing itself.
+
+       touch-pan-y, not touch-none: a sideways drag moves the split, but an
+       up-and-down swipe that starts on the photo still scrolls the page (or
+       the drawer). With touch-none the slider swallowed every touch, which
+       was tolerable inside the drawer and a scroll trap once the slider
+       also sat in the page itself, in the Case studies cards. -->
   <figure class="m-0" data-vaul-no-drag>
     <div
       ref="containerRef"
-      class="relative aspect-3/2 cursor-ew-resize touch-none select-none overflow-hidden rounded-lg bg-foreground/5"
+      class="relative aspect-3/2 cursor-ew-resize touch-pan-y select-none overflow-hidden bg-foreground/5"
+      :class="flush ? '' : 'rounded-lg'"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -14,7 +21,7 @@
       <NuxtImg
         :src="after"
         :alt="`${label}, after treatment`"
-        sizes="40vw"
+        :sizes="sizes"
         loading="lazy"
         draggable="false"
         class="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -24,7 +31,7 @@
       <NuxtImg
         :src="before"
         :alt="`${label}, before treatment`"
-        sizes="40vw"
+        :sizes="sizes"
         loading="lazy"
         draggable="false"
         class="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -81,11 +88,16 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+withDefaults(defineProps<{
   before: string
   after: string
   label: string
-}>()
+  /** NuxtImg sizes for both layers. The default suits the drawer. */
+  sizes?: string
+  /** Square corners, for when the slider runs edge to edge inside a card
+   *  that already clips to its own radius. */
+  flush?: boolean
+}>(), { sizes: '40vw', flush: false })
 
 // 0 = show all "after", 100 = show all "before". Start at an even split.
 const position = ref(50)
