@@ -53,6 +53,8 @@ This is ${dentist.name}'s own website. Everything below is taken from the page a
 
 ${hours}
 
+${practice.dentistDaysNote}
+
 ## About ${dentist.name}
 
 ${aboutTopics.map(t => `### ${t.heading}\n\n${t.body.map(plain).join('\n\n')}`).join('\n\n')}

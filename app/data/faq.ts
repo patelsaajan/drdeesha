@@ -2,7 +2,9 @@ import type { CareItem } from './services'
 
 // The Treatments + FAQ section, which closes the page body. Treatments are
 // the ones the site already shows elsewhere (Services copy, case studies), so
-// nothing here promises a treatment Dr Deesha doesn't offer. They are sorted
+// nothing here promises a treatment Dr Deesha doesn't offer. Hygiene is
+// deliberately absent: that is the hygienist's work, not hers (Saajan,
+// 2026-12-22). They are sorted
 // into three groups by why a patient comes in, and each description is held
 // to a few words: nine equal items with two-line descriptions were hard to
 // scan. FAQ answers stick to what the site states and to how NHS dentistry
@@ -19,7 +21,6 @@ export const treatmentGroups: TreatmentGroup[] = [
     name: 'Everyday care',
     items: [
       { title: 'Dental check-ups', detail: 'A full look at teeth, gums and mouth.' },
-      { title: 'Hygiene and cleans', detail: 'Healthy gums, fewer stains.' },
       { title: 'Tooth-coloured fillings', detail: 'Natural-looking repairs.' },
     ],
   },

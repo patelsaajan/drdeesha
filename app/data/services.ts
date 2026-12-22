@@ -16,7 +16,7 @@ export interface CareItem {
 export const offer: AboutParagraph[] = [
   [
     'Most visits start with everyday dentistry: ',
-    { text: 'thorough dental check-ups and hygiene', emphasis: true },
+    { text: 'thorough dental check-ups', emphasis: true },
     ', and ',
     { text: 'tooth-coloured fillings', emphasis: true },
     ' that repair the damage without anyone being able to tell. Small problems caught early stay small, and you\'ll always know what I\'ve found and why it matters.',

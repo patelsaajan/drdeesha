@@ -50,6 +50,9 @@
           <dd class="m-0">{{ g.open && g.close ? `${formatTime(g.open)} – ${formatTime(g.close)}` : 'Closed' }}</dd>
         </template>
       </dl>
+      <p class="m-0 mt-3 font-sans text-sm font-normal leading-relaxed text-white/80">
+        {{ practice.dentistDaysNote }}
+      </p>
     </div>
 
     <a
