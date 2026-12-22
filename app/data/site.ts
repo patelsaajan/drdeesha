@@ -9,8 +9,14 @@ export const site = {
   name: 'Dr Deesha Dental',
   /** Full title for search results and social cards */
   title: 'Dr Deesha Dental — Dentist in Ystrad Mynach, South Wales',
-  /** Meta description — drawn from the page's own copy (hero + about) */
+  /** Meta description, for search results and social cards. Opens on the
+   *  search term and stays under ~155 characters so Google shows it whole. */
   description:
+    'NHS and private dentist in Ystrad Mynach, South Wales. Calm, unhurried general and cosmetic dentistry with Dr Deesha at Smart Smiles. Book online.',
+  /** Description used in the structured data. Separate from the one above
+   *  because Saajan asked (2026-12-22) to keep NHS availability out of the
+   *  schema for now; the meta description does mention the NHS. */
+  schemaDescription:
     'General and cosmetic dentistry by Dr Deesha at Smart Smiles in Ystrad Mynach, South Wales. Calm, unhurried care, from check-ups and fillings to whitening, bonding and alignment.',
   /** The slogan, as set in the hero and again as the Meet pull-quote. Held
    *  here too so the structured data and llms.txt quote the same words. */

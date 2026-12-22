@@ -14,10 +14,10 @@
         <div>
           <header class="reveal">
             <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
-              Dental treatments
+              Treatment list
             </p>
             <h2 class="m-0 mt-5 font-serif text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-heading tracking-heading">
-              Treatments at Smart Smiles, Ystrad Mynach.
+              Dental treatments at Smart Smiles, Ystrad Mynach.
             </h2>
           </header>
           <!-- One column per group, each under a ruled label, so the eye
