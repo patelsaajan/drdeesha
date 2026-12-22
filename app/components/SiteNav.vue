@@ -45,7 +45,7 @@
     @mouseleave="expanded = false"
   >
     <div
-      v-for="(section, i) in sections"
+      v-for="(section, i) in desktopMenu"
       :key="section.id"
       class="site-item grid h-full min-w-0 overflow-hidden"
       :style="{
@@ -138,8 +138,8 @@
          place and its own transform owns every pixel of the travel. -->
     <div class="menu-fold grid" :class="menuOpen && 'is-open'">
       <div class="flex min-h-0 flex-col justify-end overflow-hidden">
-        <ul id="mobile-menu" class="menu-sheet m-0 mb-2 shrink-0 list-none rounded-lg border border-black/8 bg-white/85 p-1.5 shadow-lift backdrop-blur-md">
-          <li v-for="(section, i) in sections" :key="section.id">
+        <ul id="mobile-menu" class="menu-sheet m-0 mb-2 max-h-[calc(100dvh-7rem)] shrink-0 list-none overflow-y-auto rounded-lg border border-black/8 bg-white/85 p-1.5 shadow-lift backdrop-blur-md">
+          <li v-for="(section, i) in phoneMenu" :key="section.id">
             <button
               type="button"
               class="menu-item flex min-h-11 w-full cursor-pointer items-center rounded-md px-4 font-display text-2xs font-semibold uppercase tracking-label"
@@ -188,6 +188,10 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { practice } from '../data/contact'
 import { sectionAnchors, siteSections as sections } from '../data/sections'
 
+// The two menus list a subset; the resting chip can name any section.
+const desktopMenu = sections.filter(s => !s.menu)
+const phoneMenu = sections.filter(s => s.menu !== 'none')
+
 const currentId = ref(sections[0]!.id)
 const current = computed(() => sections.find(s => s.id === currentId.value) ?? sections[0]!)
 
@@ -210,7 +214,7 @@ function reduceMotion() {
 // moves first, the leftmost last. On collapse everything closes together.
 function staggerDelay(i: number) {
   if (!expanded.value || reduceMotion()) return '0ms'
-  return `${(sections.length - 1 - i) * STAGGER_MS}ms`
+  return `${(desktopMenu.length - 1 - i) * STAGGER_MS}ms`
 }
 
 // The mobile sheet travels up out of the bar beneath it, so the cascade runs
@@ -218,7 +222,7 @@ function staggerDelay(i: number) {
 // inks in first and the fill chases the sheet upward.
 function menuStagger(i: number) {
   if (!menuOpen.value || reduceMotion()) return '0ms'
-  return `${(sections.length - 1 - i) * MENU_STAGGER_MS}ms`
+  return `${(phoneMenu.length - 1 - i) * MENU_STAGGER_MS}ms`
 }
 
 // Direction mirrors scroll direction: moving further down the page ticks
@@ -269,7 +273,10 @@ function jumpTo(id: string) {
   htmlStyle.scrollBehavior = 'auto'
   const restore = () => { htmlStyle.scrollBehavior = '' }
 
-  const targetY = window.scrollY + el.getBoundingClientRect().top
+  // Honours scroll-margin-top the way a plain anchor link does, for targets
+  // that start mid-section (FAQs) and would land under the fixed nav.
+  const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  const targetY = window.scrollY + el.getBoundingClientRect().top - margin
   const duration = gsap.utils.clamp(0.7, 1.6, Math.abs(targetY - window.scrollY) / 2600)
   gsap.to(window, {
     scrollTo: { y: targetY, autoKill: true },

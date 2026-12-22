@@ -151,9 +151,8 @@
 import { practice } from '../data/contact'
 import { siteSections } from '../data/sections'
 
-// The page's canonical section list, minus the two that don't make sense as
-// footer links (you're already at contact; home is the wordmark's job).
-const sectionLinks = siteSections.filter(s => !['home', 'contact'].includes(s.id))
+// The same short list the desktop nav shows.
+const sectionLinks = siteSections.filter(s => !s.menu)
 
 // LinkedIn is the one live handle; Instagram and TikTok are still
 // placeholders — swap in the real hrefs when ready.

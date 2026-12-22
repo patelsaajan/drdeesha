@@ -7,8 +7,8 @@
        the ask. Everything is plain text in the DOM (closed FAQ answers
        included), which is what search engines read; the FAQ is also
        described as FAQPage structured data. -->
-  <section id="faq" ref="root" class="relative z-20 bg-background text-foreground">
-    <div class="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 lg:pt-12 lg:pb-28">
+  <section id="treatments" ref="root" class="relative z-20 bg-background text-foreground">
+    <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:pt-12">
       <div class="flex flex-col gap-20 lg:gap-28">
 
         <div>
@@ -39,7 +39,10 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+        <!-- Its own nav entry. The section's bottom padding lives here, not on
+             the container, so the nav still reads FAQs until the footer takes
+             over; scroll-mt lands the heading clear of the fixed nav. -->
+        <div id="faq" class="scroll-mt-10 pb-16 lg:scroll-mt-28 lg:pb-28 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
         <div>
           <header class="reveal">
             <p class="m-0 font-display text-xs font-semibold uppercase tracking-eyebrow text-primary">
