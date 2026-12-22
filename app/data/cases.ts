@@ -180,3 +180,41 @@ export const caseStudies: CaseStudy[] = [
     after: shot(9, 'after'),
   },
 ]
+
+export interface FeaturedCase {
+  study: CaseStudy
+  /** One or two sentences on the brief, in Dr Deesha's voice */
+  summary: string
+  /** What was done, in order. Drawn from the case notes above: nothing here
+   *  that the notes don't already say. */
+  steps: string[]
+}
+
+const byTitle = (title: string) => caseStudies.find(c => c.title === title)!
+
+// The two cases given a full write-up in the Case studies section (between
+// About and Treatments): the two smile makeovers, since they show the most
+// of what cosmetic dentistry here involves. Looked up by title because two
+// entries above share an id.
+export const featuredCases: FeaturedCase[] = [
+  {
+    study: byTitle('6 composite veneers'),
+    summary:
+      'The concern here was the spacing between the upper front teeth. The plan was teeth whitening followed by composite veneers, evening the edges and closing the gaps for a natural, bright smile.',
+    steps: [
+      'Teeth whitening first, to brighten the natural teeth and set the shade.',
+      'Six freehand composite veneers sculpted on the upper front teeth.',
+      'Edges evened and gaps closed for a natural, bright finish.',
+    ],
+  },
+  {
+    study: byTitle('A full smile makeover'),
+    summary:
+      'A staged smile makeover over five visits and eight weeks, designed around the patient\'s face and proportions to achieve a fantastic bright smile.',
+    steps: [
+      'Teeth whitening to lift the shade before any restorative work.',
+      'Four freehand composite veneers, shaped to suit the face.',
+      'Crowns replaced to match the new, brighter smile.',
+    ],
+  },
+]

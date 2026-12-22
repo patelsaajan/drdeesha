@@ -14,6 +14,7 @@
       <MeetSection />
       <CareerTimeline />
       <AboutSection />
+      <CaseSpotlight />
       <TreatmentsFaq />
     </main>
     <SiteFooter />

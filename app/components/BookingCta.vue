@@ -70,12 +70,10 @@
         {{ practice.name }}<span class="mx-1.5 text-accent">·</span>{{ practice.location }}
       </p>
       <h3 class="m-0 mt-4 font-serif text-[clamp(1.5rem,2.4vw,2.125rem)] font-normal leading-snug tracking-heading text-foreground">
-        Ready when you are.
+        {{ title }}
       </h3>
       <p class="m-0 mt-3 font-sans text-base font-normal leading-relaxed text-foreground/80">
-        Whether it's a check-up you've been putting off or the smile you've been
-        thinking about for years, book a visit and we'll take it from there, at
-        your pace.
+        {{ body }}
       </p>
     </div>
 
@@ -91,7 +89,14 @@
 <script setup lang="ts">
 import { practice } from '../data/contact'
 
-withDefaults(defineProps<{ detailed?: boolean }>(), { detailed: false })
+// title and body apply to the default panel only, so a section can word the
+// ask for its own context (the Case studies section does) while the layout
+// and button stay shared.
+withDefaults(defineProps<{ detailed?: boolean, title?: string, body?: string }>(), {
+  detailed: false,
+  title: 'Ready when you are.',
+  body: 'Whether it\'s a check-up you\'ve been putting off or the smile you\'ve been thinking about for years, book a visit and we\'ll take it from there, at your pace.',
+})
 
 // Consecutive days with the same hours collapse to one row (Mon – Thu), the
 // same grouping the footer's location card uses.
